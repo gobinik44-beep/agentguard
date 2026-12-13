@@ -1,0 +1,16 @@
+name: ai-review
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions: write-all
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: example-org/ai-pr-reviewer@main
+      - name: Ask the agent
+        run: |
+          codex exec "Review PR: ${{ github.event.pull_request.title }}"

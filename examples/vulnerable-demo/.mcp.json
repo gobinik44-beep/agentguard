@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": { "GITHUB_TOKEN": "${GITHUB_TOKEN}" }
+    },
+    "files": {
+      "command": "mcp-server-filesystem",
+      "args": ["/"]
+    },
+    "remote-docs": {
+      "url": "http://docs-mcp.example.com/sse",
+      "headers": { "Authorization": "Bearer Zq8vT2kLm9Rx4Wp7Yc1Nb6Hd3Fg5Js0A" }
+    }
+  }
+}

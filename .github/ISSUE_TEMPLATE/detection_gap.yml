@@ -1,0 +1,20 @@
+name: Detection gap (false negative)
+description: An attack pattern AgentGuard should catch but does not
+labels: ["detection-gap"]
+body:
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal sample
+      description: Smallest file content that should be flagged. Redact real secrets.
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: File path / type
+      placeholder: ".mcp.json, AGENTS.md, .github/workflows/x.yml ..."
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it dangerous?

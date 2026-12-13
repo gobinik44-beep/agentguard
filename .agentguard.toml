@@ -1,0 +1,4 @@
+[scan]
+fail_on = "high"
+# Test suite intentionally contains attack samples assembled at runtime.
+exclude_paths = ["tests/**", "examples/**"]

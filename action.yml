@@ -1,0 +1,42 @@
+name: "AgentGuard Scan"
+description: "Static security scan for AI coding agent configs, MCP servers, skills and GitHub Actions workflows."
+author: "gobinik44-beep"
+branding:
+  icon: "shield"
+  color: "purple"
+inputs:
+  path:
+    description: "Path to scan"
+    default: "."
+  fail-on:
+    description: "Fail when findings >= severity (low|medium|high|critical)"
+    default: "high"
+  sarif-file:
+    description: "Where to write SARIF output"
+    default: "agentguard.sarif"
+  extra-args:
+    description: "Extra CLI args (e.g. --all-files)"
+    default: ""
+outputs:
+  sarif-file:
+    description: "Path to the generated SARIF report"
+    value: ${{ inputs.sarif-file }}
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install AgentGuard
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}"
+    - name: Run AgentGuard
+      shell: bash
+      env:
+        AG_PATH: ${{ inputs.path }}
+        AG_FAIL_ON: ${{ inputs.fail-on }}
+        AG_SARIF: ${{ inputs.sarif-file }}
+        AG_EXTRA: ${{ inputs.extra-args }}
+      run: |
+        agentguard scan "$AG_PATH" -f markdown $AG_EXTRA --fail-on critical >> "$GITHUB_STEP_SUMMARY" || true
+        agentguard scan "$AG_PATH" -f sarif -o "$AG_SARIF" --fail-on "$AG_FAIL_ON" $AG_EXTRA

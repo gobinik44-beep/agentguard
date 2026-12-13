@@ -1,0 +1,6 @@
+- id: agentguard
+  name: AgentGuard (AI agent / MCP / workflow security)
+  entry: agentguard scan --staged
+  language: python
+  pass_filenames: false
+  always_run: true
